@@ -176,7 +176,10 @@ class RedGameSpaceHubScreen extends StatefulWidget {
 }
 
 class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
-  final List<Type> _gameHub = const [
+  final List<Map<String, String>> gameHub = [
+  { ... },
+  { ... },
+];
     {
       'title': 'Free Fire MAX',
       'packageName': 'com.dts.freefiremax',
