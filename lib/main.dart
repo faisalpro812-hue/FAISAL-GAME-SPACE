@@ -176,10 +176,7 @@ class RedGameSpaceHubScreen extends StatefulWidget {
 }
 
 class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
-  final List<Map<String, String>> gameHub = [
-  { ... },
-  { ... },
-];
+  final List> _gameHub = const [
     {
       'title': 'Free Fire MAX',
       'packageName': 'com.dts.freefiremax',
@@ -204,14 +201,12 @@ class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
   String _perfMode = 'Pro Gamer';
   String _deviceTier = 'Auto (Screen Based)';
   bool _headshotBoostActive = false;
-  double _fireDragSpeed = 0.75; // 0.25 to 1.0
+  double _fireDragSpeed = 0.75;
 
-  // Hold-to-trigger gloo state
   bool _isHoldingGlooTrigger = false;
   int _glooTriggerCount = 0;
   Timer? _glooHoldTimer;
 
-  // Fire button trigger practice state
   double _dragProgress = 0.0;
   String _statusText =
       'Gloo Trigger ko dabaye rakhein ya Headshot Boost / Fire Drag trigger use karein.';
@@ -306,7 +301,8 @@ class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
     setState(() {
       _isHoldingGlooTrigger = true;
       _glooTriggerCount++;
-      _statusText = 'Gloo Trigger ACTIVE (Daba hua hai) — Fast Gloo pulse chal raha hai.';
+      _statusText =
+          'Gloo Trigger ACTIVE (Daba hua hai) — Fast Gloo pulse chal raha hai.';
     });
 
     final intervalMs = _headshotBoostActive ? 85 : 130;
@@ -609,4 +605,6 @@ class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
                     label: Text(
                       _headshotBoostActive ? 'Boost: ON' : 'Headshot Boost',
                       style: const TextStyle(fontWeight: FontWeight.bold),
- 
+                    ),
+                    style: ElevatedButton.styleFrom(
+  
