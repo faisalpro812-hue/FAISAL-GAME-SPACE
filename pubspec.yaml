@@ -1,4 +1,4 @@
-name: faisal_game_space
+name: game_space
 description: Game Space companion app with key gate, PS-style hub, and practice triggers.
 publish_to: 'none'
 version: 1.0.0+1
@@ -9,11 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  external_app_launcher: ^4.0.0
+
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
-
-flutter:
-  uses-material-design: true
+  
