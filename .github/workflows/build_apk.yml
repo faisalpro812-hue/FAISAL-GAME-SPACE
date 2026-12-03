@@ -16,6 +16,7 @@ jobs:
           channel: 'stable'
       - run: flutter create --platforms=android --project-name faisal_game_space .
       - run: flutter pub get
+      - run: sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.7-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
