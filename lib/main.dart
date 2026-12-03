@@ -158,7 +158,7 @@ class GameSpaceHubScreen extends StatefulWidget {
 }
 
 class _GameSpaceHubScreenState extends State<GameSpaceHubScreen> {
-  final List> _gameHub = const [
+  final List<Map<String, dynamic>> _gameHub = const [
     {
       'title': 'Free Fire MAX',
       'mode': 'PS-Style Hub • Ready',
