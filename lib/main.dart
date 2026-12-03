@@ -176,7 +176,7 @@ class RedGameSpaceHubScreen extends StatefulWidget {
 }
 
 class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
-  final List<Map<String, dynamic>> _gameHub = const [ // Replace with your actual data type
+  final List<Map<String, String> get _currentGame => _gameHub[_selectedIndex];
     {
       'title': 'Free Fire MAX',
       'packageName': 'com.dts.freefiremax',
