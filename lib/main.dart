@@ -221,8 +221,6 @@ class _RedGameSpaceHubScreenState extends State<RedGameSpaceHubScreen> {
 
   bool _isLaunching = false;
 
-  Map<String, String> get _currentGame => _gameHub[_selectedIndex];
-
   @override
   void initState() {
     super.initState();
