@@ -10,15 +10,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create --platforms=android --project-name faisal_game_space .
-      - run: flutter pub get
-      - run: sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.7-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
-      - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
+
+      - name: Create Android project files if missing
+        run: flutter create --platforms=android --project-name faisal_game_space .
+
+      - name: Update Gradle wrapper to 8.7
+        run: sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.7-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Build Release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
         with:
           name: faisal-game-space-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          
